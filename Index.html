@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>html{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Ruchi Grand</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout concept: a highway milestone-stone identity. Dark charcoal-brown hero like dusk on NH 44,
+   gold milestone caps, orange for action. Sections are open bands; only the order basket, modals and
+   the special banner are treated as separate objects. */
+:root{
+  --bg:#FFFBF5; --surface:#FFFFFF; --ink:#2A1A12; --muted:#6B574A; --line:#EBDFD2;
+  --brand:#C54F00; --onbrand:#FFFFFF; --gold:#F5B301; --ongold:#2A1A12;
+  --soft:#FFF1DC; --good:#1F7A3E; --bad:#B3261E;
+  --hero-bg:#2A1A12; --hero-ink:#FFF3E3; --hero-muted:#D9C4B0;
+  --font-display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --font-body:'DM Sans','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1B110C; --surface:#271913; --ink:#FBF1E6; --muted:#CDB9A8; --line:#3D2A20;
+  --brand:#FF8A2B; --onbrand:#1B110C; --soft:#33200F; --good:#6FD08C; --bad:#FF8C84; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1B110C; --surface:#271913; --ink:#FBF1E6; --muted:#CDB9A8; --line:#3D2A20;
+  --brand:#FF8A2B; --onbrand:#1B110C; --soft:#33200F; --good:#6FD08C; --bad:#FF8C84; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
+h1,h2,h3{font-family:var(--font-display);line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.7rem,5.5vw,2.5rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1080px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:56px}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--brand)}
+.sec-head{display:flex;flex-direction:column;gap:8px;margin-bottom:24px;max-width:60ch}
+.sec-head p{color:var(--muted)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:2px solid transparent;
+  font-weight:700;text-decoration:none;cursor:pointer;background:var(--brand);color:var(--onbrand);transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.07)} .btn:active{transform:scale(.98)}
+.btn.gold{background:var(--gold);color:var(--ongold)}
+.btn.ghost{background:transparent;border-color:currentColor}
+.btn.wa{background:#1FAF55;color:#fff}
+.btn.sm{min-height:40px;padding:0 14px;font-size:.92rem}
+.btn[disabled]{opacity:.5;pointer-events:none}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hero-bg);color:var(--hero-ink)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--hero-bg)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-display);font-weight:800;font-size:1.25rem}
+.stone{display:inline-flex;flex-direction:column;align-items:center;border-radius:10px 10px 4px 4px;overflow:hidden;font-family:var(--font-display);line-height:1;border:1.5px solid var(--hero-ink)}
+.stone b{background:var(--gold);color:var(--ongold);font-size:.6rem;padding:3px 7px;letter-spacing:.06em;width:100%;text-align:center}
+.stone i{font-style:normal;background:#fff;color:#2A1A12;font-size:.8rem;font-weight:800;padding:2px 7px 3px}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav a{padding:8px 11px;border-radius:8px;text-decoration:none;font-weight:500;font-size:.92rem;white-space:nowrap;color:var(--hero-muted)}
+.nav a:hover{color:var(--hero-ink);background:rgba(255,255,255,.08)}
+@media(max-width:620px){.logo span.nm{display:none}}
+
+/* hero */
+.hero{background:var(--hero-bg);color:var(--hero-ink);padding-block:48px 56px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;
+  background:repeating-linear-gradient(90deg,var(--gold) 0 36px,transparent 36px 64px)}
+.hero .wrap{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+.hero h1{font-size:clamp(2.4rem,9vw,4.6rem);font-weight:800;letter-spacing:-.02em;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .sub{color:var(--hero-muted);max-width:46ch;font-size:1.08rem}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.ctas .btn.ghost{color:var(--hero-ink)}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);font-size:.9rem;font-weight:500}
+.badge.live::before{content:"";width:9px;height:9px;border-radius:50%;background:#6FD08C}
+.badge.live.closed::before{background:#FF8C84}
+.status{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:.95rem;color:var(--hero-muted)}
+
+/* special */
+.special{margin-top:-28px;position:relative;z-index:2}
+.special-card{background:var(--gold);color:var(--ongold);border-radius:18px;padding:20px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.special-card .tag{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.special-card h3{font-size:1.5rem;margin-block:2px 4px}
+.special-card .pr{font-family:var(--font-display);font-weight:800;font-size:1.8rem}
+.special-card .txt{min-width:0;flex:1 1 260px}
+.special-card .btn{background:var(--ongold);color:#FFF3E3}
+
+/* menu */
+.tools{display:flex;flex-direction:column;gap:12px;margin-bottom:22px}
+.search{width:100%;min-height:50px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--surface)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);cursor:pointer;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cat{margin-bottom:30px}
+.cat h3{font-size:1.4rem;padding-bottom:8px;border-bottom:3px solid var(--gold);display:inline-block;margin-bottom:14px}
+.items{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.item{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.item.sig{border-color:var(--gold);box-shadow:inset 4px 0 0 var(--gold)}
+.item .info{min-width:0}
+.item .nm{font-weight:700;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.item .ds{color:var(--muted);font-size:.9rem}
+.dot{width:14px;height:14px;border:2px solid var(--good);display:inline-grid;place-items:center;border-radius:3px;flex:none}
+.dot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--good)}
+.dot.nv{border-color:var(--bad)} .dot.nv::after{background:var(--bad)}
+.star{font-size:.72rem;font-weight:800;background:var(--gold);color:var(--ongold);padding:2px 7px;border-radius:999px}
+.buy{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.price{font-family:var(--font-display);font-weight:800;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.empty{padding:28px;text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:14px}
+
+/* order */
+.order{background:var(--soft)}
+.order-grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.order-grid{grid-template-columns:1fr 1fr;align-items:start}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.lbl{font-weight:700;font-size:.9rem}
+.in{min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);width:100%}
+textarea.in{min-height:96px;resize:vertical}
+.cart-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:8px;border-bottom:1px dashed var(--line)}
+.qty{display:inline-flex;align-items:center;gap:6px}
+.qty button{width:36px;height:36px;border-radius:10px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:800}
+.qty span{min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+.total{display:flex;justify-content:space-between;font-family:var(--font-display);font-weight:800;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.eta{display:flex;gap:8px;flex-wrap:wrap}
+.note{font-size:.85rem;color:var(--muted)}
+
+/* gallery */
+.gal{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{aspect-ratio:4/3;border-radius:16px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:12px;color:#FFF3E3;max-width:100%}
+.tile svg{position:absolute;inset:0;width:100%;height:100%}
+.tile span{position:relative;font-weight:700;background:rgba(27,17,12,.72);padding:4px 10px;border-radius:8px;font-size:.9rem}
+
+/* reviews */
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:22px}
+.rate .big{font-family:var(--font-display);font-size:3.6rem;font-weight:800;line-height:1;color:var(--brand)}
+.stars{color:var(--gold);font-size:1.3rem;letter-spacing:2px}
+.revs{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.rev{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:10px}
+.rev .who{font-size:.88rem;color:var(--muted)}
+.sample-tag{font-size:.78rem;color:var(--muted);margin-top:14px}
+
+/* loyalty */
+.stamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.stamp{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-weight:800;font-family:var(--font-display);color:var(--muted)}
+.stamp.on{background:var(--gold);color:var(--ongold);border:2px solid var(--gold)}
+.stamp.free{border-color:var(--brand);color:var(--brand);font-size:.7rem;text-align:center;line-height:1}
+.alert{padding:12px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--gold);font-weight:500}
+.alert.bad{border-color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 180px;min-width:0}
+
+/* visit */
+.visit-grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.visit-grid{grid-template-columns:1fr 1fr}}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:8px 0;border-bottom:1px dashed var(--line)}
+.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.mapcard{border-radius:18px;overflow:hidden;background:var(--hero-bg);color:var(--hero-ink);padding:22px;display:flex;flex-direction:column;gap:14px;justify-content:space-between;min-height:260px;position:relative}
+.mapcard svg{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
+.mapcard>*{position:relative}
+
+footer{background:var(--hero-bg);color:var(--hero-muted);padding-block:32px;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
+footer button{background:none;border:0;cursor:pointer;color:var(--hero-muted);text-decoration:underline;min-height:44px}
+
+/* floating bar */
+.float{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;gap:10px;
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  background:var(--hero-bg);box-shadow:0 -8px 24px rgba(0,0,0,.3)}
+.float .btn{flex:1 1 0;min-height:52px;padding:0 10px;white-space:nowrap;font-size:.95rem}
+.float .cartbtn{flex:0 0 auto;background:var(--gold);color:var(--ongold)}
+@media(min-width:900px){.float{left:auto;right:16px;bottom:16px;padding:10px;border-radius:16px;width:auto}.float .btn{flex:none}body{padding-bottom:0}}
+
+/* modal */
+.ov{position:fixed;inset:0;z-index:40;background:rgba(20,10,5,.7);display:flex;align-items:flex-end;justify-content:center;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+@media(min-width:640px){.ov{align-items:center}}
+.modal{background:var(--surface);color:var(--ink);border-radius:20px;width:100%;max-width:560px;max-height:100%;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:14px}
+.modal.wide{max-width:760px}
+.mh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.x{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-size:1.2rem;flex:none}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.lead{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+.lead .li{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}
+.lead input[type=checkbox]{width:22px;height:22px;accent-color:var(--brand)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:500;max-width:90vw}
+
+/* QR standee */
+.standee{border:3px solid var(--ink);border-radius:20px;padding:24px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;background:#fff;color:#2A1A12}
+.standee .qr{width:min(260px,70vw);aspect-ratio:1;background:#fff;padding:10px;border-radius:8px}
+.standee .qr svg{width:100%;height:100%;display:block}
+.standee h3{font-size:1.8rem}
+.standee .gb{background:#F5B301;padding:4px 14px;border-radius:999px;font-weight:800}
+.urlbox{font-size:.82rem;overflow-wrap:anywhere;color:var(--muted)}
+@media print{
+  body.printing>*:not(#qrOv){display:none!important}
+  body.printing #qrOv{position:static;background:#fff;padding:0;display:block}
+  body.printing .modal{box-shadow:none;max-height:none;padding:0}
+  body.printing .noprint{display:none!important}
+  body.printing .standee{border-color:#000}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" id="top">
+      <span class="stone"><b>NH</b><i>44</i></span><span class="nm">Ruchi Grand</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#menu">Menu</a><a href="#preorder">Pre-order</a><a href="#loyalty">Loyalty</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ===== Hero ===== -->
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--gold)">Famous Biryani &amp; Tandoori</div>
+    <h1>The ultimate biryani stop on <em>NH 44</em></h1>
+    <p class="sub">Hot dum biryani, smoky tandoori tikkas and a big parking lot right beside the Indian Oil petrol bunk. Order ahead and your food is ready when you pull in.</p>
+    <div class="ctas">
+      <a class="btn gold" href="#menu">View Menu</a>
+      <a class="btn" href="#preorder">Pre-Order for Highway Pickup</a>
+      <a class="btn wa" id="heroWa" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
+    </div>
+    <div class="badges">
+      <span class="badge">Rating 4.4 ⭐</span>
+      <span class="badge">🅿️ Ample Highway Parking</span>
+      <span class="badge">⚡ Fast Service</span>
+      <span class="badge live" id="openBadge">Open</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Today's special ===== -->
+<div class="special"><div class="wrap">
+  <div class="special-card" id="special"></div>
+</div></div>
+
+<!-- ===== Menu ===== -->
+<section id="menu"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">Full menu</div>
+    <h2>Pick your plate</h2>
+    <p>Prices in ₹. Tap + to add to your pickup basket. Items marked ★ are the ones people drive back for.</p>
+  </div>
+  <div class="tools">
+    <input class="search" id="q" type="search" placeholder="Search biryani, paneer, lassi…" aria-label="Search the menu">
+    <div class="chips" id="vegChips" role="group" aria-label="Diet filter">
+      <button class="chip" data-v="all" aria-pressed="true">All</button>
+      <button class="chip" data-v="veg" aria-pressed="false">🟢 Veg</button>
+      <button class="chip" data-v="nv" aria-pressed="false">🔴 Non-Veg</button>
+    </div>
+    <div class="chips" id="catChips" role="group" aria-label="Category"></div>
+  </div>
+  <div id="menuList"></div>
+</div></section>
+
+<!-- ===== Pre-order ===== -->
+<section id="preorder" class="order"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">Highway pickup</div>
+    <h2>Order ahead, drive in, eat</h2>
+    <p>Build your basket, tell us when you reach, and we send the order to the kitchen on WhatsApp.</p>
+  </div>
+  <div class="order-grid">
+    <div class="panel">
+      <h3>Your basket</h3>
+      <div id="cart"></div>
+      <div class="total"><span>Total</span><span id="cartTotal">₹0</span></div>
+      <p class="note">Payment is at the counter when you pick up.</p>
+    </div>
+    <div class="panel">
+      <div class="field"><label for="oName">Your name</label><input class="in" id="oName" autocomplete="name" placeholder="e.g. Ramesh"></div>
+      <div class="field"><span class="lbl">Arriving on NH 44 in</span>
+        <div class="eta" id="eta"></div></div>
+      <div class="field"><label for="oVeh">Vehicle details (optional)</label><input class="in" id="oVeh" placeholder="e.g. White Innova, TS 09 AB 1234"></div>
+      <div class="field"><label for="oNote">Note for the kitchen (optional)</label><input class="in" id="oNote" placeholder="Less spicy, extra raita…"></div>
+      <a class="btn wa" id="sendOrder" href="#" target="_blank" rel="noopener">Send order on WhatsApp</a>
+      <p class="note">This opens WhatsApp with your order written out. Tap send there to confirm.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===== Gallery ===== -->
+<section id="gallery"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">Gallery</div>
+    <h2>Food, space and parking</h2>
+    <p>Illustrated placeholders. Swap in your own photos of the dishes, the dining hall and the parking lot.</p>
+  </div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<!-- ===== Reviews ===== -->
+<section id="reviews" style="background:var(--soft)"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Reviews</div><h2>Travellers keep coming back</h2></div>
+  <div class="rate">
+    <div class="big">4.4</div>
+    <div><div class="stars" aria-label="4.4 out of 5 stars">★★★★☆</div><div class="note">4.4 out of 5 on Google</div></div>
+    <a class="btn ghost sm" id="gRev" href="#" target="_blank" rel="noopener">Read on Google</a>
+  </div>
+  <div class="revs" id="revs"></div>
+  <p class="sample-tag">Sample wording shown for layout. Replace with real guest reviews before launch.</p>
+</div></section>
+
+<!-- ===== Loyalty ===== -->
+<section id="loyalty"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">Loyalty card</div>
+    <h2>Every 10th meal is free</h2>
+    <p>Enter the mobile number you registered with to see your stamps. Birthday week gets an automatic discount.</p>
+  </div>
+  <div class="panel" style="max-width:560px">
+    <form id="loyForm" class="row" style="align-items:end">
+      <div class="field"><label for="loyPhone">Mobile number</label><input class="in" id="loyPhone" inputmode="tel" placeholder="10-digit number" autocomplete="tel"></div>
+      <button class="btn" type="submit" style="flex:0 0 auto">Check my stamps</button>
+    </form>
+    <div id="loyOut"></div>
+  </div>
+</div></section>
+
+<!-- ===== Feedback ===== -->
+<section id="feedback" style="background:var(--soft)"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Feedback</div><h2>How was your meal?</h2></div>
+  <form class="panel" id="fbForm" style="max-width:560px">
+    <div class="field"><span class="lbl">Your rating</span>
+      <div class="chips" id="fbStars" role="radiogroup" aria-label="Rating"></div></div>
+    <div class="field"><label for="fbName">Name (optional)</label><input class="in" id="fbName"></div>
+    <div class="field"><label for="fbText">Tell us more</label><textarea class="in" id="fbText" placeholder="What did you like, or what can we fix?"></textarea></div>
+    <button class="btn" type="submit">Submit feedback</button>
+    <div id="fbOut"></div>
+  </form>
+</div></section>
+
+<!-- ===== Visit ===== -->
+<section id="visit"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Find us</div><h2>Right beside the petrol bunk</h2></div>
+  <div class="visit-grid">
+    <div class="panel">
+      <h3>Opening hours</h3>
+      <table class="hours" aria-label="Opening hours">
+        <tr><td>Monday to Sunday</td><td>11:30 AM – 11:30 PM</td></tr>
+      </table>
+      <p>Open 7 days a week, including festivals. Highway guests can pre-order any time during these hours.</p>
+      <p><strong>Address:</strong> Beside Indian Oil Petrol Bunk, next to NH 44 Highway.</p>
+      <p><strong>Phone:</strong> <span id="phoneTxt"></span></p>
+    </div>
+    <div class="mapcard">
+      <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="260" fill="none"/>
+        <path d="M-10 190 L410 90" stroke="#F5B301" stroke-width="26" fill="none"/>
+        <path d="M-10 190 L410 90" stroke="#2A1A12" stroke-width="2" stroke-dasharray="14 12" fill="none"/>
+        <path d="M120 0 L170 260" stroke="#FFF3E3" stroke-width="6" fill="none" opacity=".5"/>
+      </svg>
+      <div><div class="eyebrow" style="color:var(--gold)">NH 44</div><h3 style="font-size:1.5rem">Ruchi Grand</h3><p style="color:var(--hero-muted)">Beside Indian Oil Petrol Bunk</p></div>
+      <a class="btn gold" id="dirBtn" href="#" target="_blank" rel="noopener">Get Driving Directions</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><strong style="color:var(--hero-ink)">Ruchi Grand</strong><br>Famous Biryani &amp; Tandoori · NH 44</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <button id="openQr">QR menu &amp; table standee</button>
+    <button id="openAdmin">Owner login</button>
+  </div>
+</div></footer>
+
+<!-- Floating CTA bar -->
+<div class="float">
+  <button class="btn cartbtn" id="cartJump" type="button">🧺 <span id="cartCount">0</span></button>
+  <a class="btn wa" id="floatWa" href="#" target="_blank" rel="noopener">WhatsApp Order</a>
+  <a class="btn gold" id="floatCall" href="#">Call Us</a>
+</div>
+
+<!-- Lead popup -->
+<div class="ov" id="leadOv" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="leadH">
+    <div class="mh"><div><div class="eyebrow">Highway welcome offer</div><h2 id="leadH" style="font-size:1.8rem">Get 10% off your highway meal</h2></div>
+      <button class="x" data-close="leadOv" aria-label="Close">✕</button></div>
+    <div id="leadBody">
+      <form id="leadForm" style="display:flex;flex-direction:column;gap:12px">
+        <p class="note">Join our loyalty card. We also wish you on your birthday and send festival greetings. No spam.</p>
+        <div class="field"><label for="lName">Name</label><input class="in" id="lName" required autocomplete="name"></div>
+        <div class="field"><label for="lPhone">Mobile number</label><input class="in" id="lPhone" required inputmode="tel" autocomplete="tel" placeholder="10-digit number"></div>
+        <div class="field"><label for="lDob">Birthday</label><input class="in" id="lDob" type="date" required></div>
+        <button class="btn" type="submit">Claim my 10% off</button>
+        <div id="leadErr" class="note" style="color:var(--bad)"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Admin -->
+<div class="ov" id="adminOv" hidden>
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="adminH">
+    <div class="mh"><h2 id="adminH" style="font-size:1.6rem">Owner panel</h2><button class="x" data-close="adminOv" aria-label="Close">✕</button></div>
+    <div id="adminLock">
+      <form id="pwForm" class="row" style="align-items:end">
+        <div class="field"><label for="pw">Password</label><input class="in" id="pw" type="password" autocomplete="current-password"></div>
+        <button class="btn" type="submit" style="flex:0 0 auto">Unlock</button>
+      </form>
+      <p class="note" id="pwErr" style="color:var(--bad);margin-top:8px"></p>
+    </div>
+    <div id="adminBody" hidden>
+      <div class="tabs" id="adminTabs">
+        <button class="chip" data-tab="tSpecial" aria-pressed="true">Today's special</button>
+        <button class="chip" data-tab="tLeads" aria-pressed="false">Leads &amp; WhatsApp</button>
+        <button class="chip" data-tab="tVisits" aria-pressed="false">Add a visit</button>
+        <button class="chip" data-tab="tData" aria-pressed="false">Import / export</button>
+      </div>
+      <div id="tSpecial" class="panel" style="margin-top:12px">
+        <div class="field"><label for="spName">Special item of the day</label><input class="in" id="spName"></div>
+        <div class="field"><label for="spPrice">Price (₹)</label><input class="in" id="spPrice" type="number" inputmode="numeric"></div>
+        <div class="field"><label for="spDesc">Description</label><textarea class="in" id="spDesc"></textarea></div>
+        <div class="row"><button class="btn" id="spSave" type="button">Save special</button><button class="btn ghost" id="spReset" type="button">Reset to default</button></div>
+        <p class="note">Saved on this device. To change the special for every visitor, edit the default in the page settings or ask Claude to republish.</p>
+      </div>
+      <div id="tLeads" class="panel" style="margin-top:12px" hidden>
+        <div class="field"><label for="msgTpl">Message</label>
+          <select class="in" id="msgTpl"></select></div>
+        <div class="field"><textarea class="in" id="msgTxt" aria-label="Message text"></textarea><span class="note">Use {name} to insert the guest's name.</span></div>
+        <div class="row" style="align-items:center"><label style="display:flex;gap:8px;align-items:center;flex:0 0 auto"><input type="checkbox" id="selAll" style="width:22px;height:22px"> Select all</label><span class="note" id="leadCount"></span></div>
+        <div id="leadList"></div>
+        <p class="note">Each row opens WhatsApp with the message ready. Send them one at a time.</p>
+      </div>
+      <div id="tVisits" class="panel" style="margin-top:12px" hidden>
+        <p>Record a paid meal on the guest's stamp card.</p>
+        <form id="visitForm" class="row" style="align-items:end">
+          <div class="field"><label for="vPhone">Guest mobile number</label><input class="in" id="vPhone" inputmode="tel"></div>
+          <button class="btn" type="submit" style="flex:0 0 auto">+1 visit</button>
+        </form>
+        <div id="visitOut"></div>
+        <hr style="width:100%;border:0;border-top:1px solid var(--line)">
+        <p><strong>Add a guest manually</strong></p>
+        <form id="addForm" class="row" style="align-items:end">
+          <div class="field"><label for="aName">Name</label><input class="in" id="aName" required></div>
+          <div class="field"><label for="aPhone">Mobile</label><input class="in" id="aPhone" required inputmode="tel"></div>
+          <div class="field"><label for="aDob">Birthday</label><input class="in" id="aDob" type="date"></div>
+          <button class="btn" type="submit" style="flex:0 0 auto">Add</button>
+        </form>
+      </div>
+      <div id="tData" class="panel" style="margin-top:12px" hidden>
+        <p>Guests who join through the popup are saved on the device they use, and their details are sent to your WhatsApp. Paste them here to build one list.</p>
+        <div class="field"><label for="csv">Leads as CSV (name, phone, birthday YYYY-MM-DD, visits)</label><textarea class="in" id="csv" style="min-height:160px"></textarea></div>
+        <div class="row"><button class="btn" id="csvImport" type="button">Import from box</button><button class="btn ghost" id="csvExport" type="button">Fill box with current leads</button><button class="btn ghost" id="csvCopy" type="button">Copy</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QR -->
+<div class="ov" id="qrOv" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="qrH">
+    <div class="mh noprint"><h2 id="qrH" style="font-size:1.6rem">QR menu</h2><button class="x" data-close="qrOv" aria-label="Close">✕</button></div>
+    <div class="standee">
+      <span class="gb">Scan for our menu</span>
+      <h3>Ruchi Grand</h3>
+      <div class="qr" id="qrBox" aria-label="QR code linking to the digital menu"></div>
+      <div><strong>Famous Biryani &amp; Tandoori</strong><br>Pre-order · Loyalty card · NH 44</div>
+      <div class="urlbox" id="qrUrl"></div>
+    </div>
+    <div class="field noprint"><label for="qrTarget">Menu link in the code</label><input class="in" id="qrTarget"></div>
+    <div class="row noprint"><button class="btn" id="qrPrint" type="button">Print Table Standee</button><button class="btn ghost" id="qrCopy" type="button">Copy link</button></div>
+    <p class="note noprint">Print opens your browser's print window. If nothing happens, press Ctrl+P (Cmd+P on Mac) while this window is open. Set the link to your final website address before printing.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+/* ============ Settings (owner: change these) ============ */
+const CFG = {
+  phoneText: '+91 98765 43210',   // shown to guests and used for "Call Us" (placeholder: replace)
+  wa: '919876543210',             // WhatsApp number, country code + number, no plus (placeholder: replace)
+  adminPass: 'ruchi123',          // owner panel password (placeholder: replace)
+  googleReview: 'https://www.google.com/search?q=Ruchi+Grand+NH+44+reviews', // replace with your Google review link
+  mapsQuery: 'Ruchi Grand restaurant beside Indian Oil Petrol Bunk NH 44',
+  openAt: 11*60+30, closeAt: 23*60+30,
+  defaultSpecial: {name:'Chicken Dum Biryani Thali', price:249, desc:'Our signature chicken biryani with mirchi ka salan, raita and a sweet. Made fresh for the lunch rush.'},
+  birthdayDiscount: 15, welcomeDiscount: 10
+};
+
+/* ============ Menu data (sample prices: edit freely) ============ */
+const MENU = [
+  {cat:'Biryani Specials', id:'bir', items:[
+    {id:'b1',n:'Chicken Biryani',p:220,v:0,s:1,d:'Slow-cooked dum biryani with juicy chicken and whole spices.'},
+    {id:'b2',n:'Mutton Biryani',p:320,v:0,d:'Tender mutton layered with saffron rice.'},
+    {id:'b3',n:'Chicken 65 Biryani',p:250,v:0,d:'Biryani topped with crisp chicken 65.'},
+    {id:'b4',n:'Egg Biryani',p:160,v:0,d:'Masala eggs over fragrant rice.'},
+    {id:'b5',n:'Paneer Biryani',p:200,v:1,d:'Spiced paneer cubes, mint and fried onions.'},
+    {id:'b6',n:'Veg Biryani',p:160,v:1,d:'Garden vegetables in dum-cooked basmati.'},
+    {id:'b7',n:'Chicken Biryani Family Pack',p:620,v:0,d:'Serves three to four. Raita and salan included.'}]},
+  {cat:'Tandoori Starters', id:'tan', items:[
+    {id:'t1',n:'Paneer Malai Tikka',p:240,v:1,s:1,d:'Creamy marinated paneer, grilled soft in the tandoor.'},
+    {id:'t2',n:'Hariyali Paneer Tikka',p:240,v:1,s:1,d:'Paneer in a mint and coriander marinade.'},
+    {id:'t3',n:'Chicken Crispy',p:230,v:0,s:1,d:'Golden fried chicken tossed in house masala.'},
+    {id:'t4',n:'Paneer Crispy',p:210,v:1,s:1,d:'Crunchy paneer fingers with a spicy glaze.'},
+    {id:'t5',n:'Chicken Tikka',p:250,v:0,d:'Charred chicken tikka with onion and lemon.'},
+    {id:'t6',n:'Tandoori Chicken (Half)',p:260,v:0,d:'Smoky tandoor-roasted chicken.'},
+    {id:'t7',n:'Veg Seekh Kebab',p:190,v:1,d:'Spiced vegetable kebabs off the skewer.'}]},
+  {cat:'Desserts & Beverages', id:'des', items:[
+    {id:'d1',n:'Double Ka Meetha',p:90,v:1,d:'Hyderabadi bread pudding with dry fruits.'},
+    {id:'d2',n:'Gulab Jamun (2 pcs)',p:70,v:1,d:'Warm and syrupy.'},
+    {id:'d3',n:'Sweet Lassi',p:80,v:1,d:'Thick, chilled curd lassi.'},
+    {id:'d4',n:'Masala Soda',p:50,v:1,d:'Fizzy and sharp. Good after a long drive.'},
+    {id:'d5',n:'Mineral Water (1 L)',p:20,v:1,d:'Sealed bottle.'}]}
+];
+const ALL = MENU.flatMap(c=>c.items.map(i=>({...i,cat:c.cat,catId:c.id})));
+const REVIEWS = [
+  {n:'R.K.',w:'Long-haul driver',t:'Pulled in, my order was already packed. Hot biryani and no waiting.'},
+  {n:'S.P.',w:'Family road trip',t:'Clean tables and washrooms, and room to park a big car without stress.'},
+  {n:'M.A.',w:'Local regular',t:'The paneer malai tikka is soft and smoky. We stop here every trip.'},
+  {n:'D.V.',w:'Business traveller',t:'Fast service and fair prices. Easy to find beside the petrol bunk.'}
+];
+
+/* ============ Helpers ============ */
+const $ = s=>document.querySelector(s), $$ = s=>[...document.querySelectorAll(s)];
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mem = {};
+const store = {
+  get(k,f){try{const v=localStorage.getItem(k);return v==null?(k in mem?mem[k]:f):JSON.parse(v)}catch(e){return k in mem?mem[k]:f}},
+  set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+const rupee = n=>'₹'+Number(n).toLocaleString('en-IN');
+const waLink = (num,text)=>'https://wa.me/'+num+'?text='+encodeURIComponent(text);
+const normPhone = p=>{const d=String(p).replace(/\D/g,'');return d.length>=10?d.slice(-10):''};
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600)}
+async function copy(text,msg){
+  try{await navigator.clipboard.writeText(text);toast(msg||'Copied')}catch(e){toast('Select the text and copy it')}
+}
+function openOv(id){$('#'+id).hidden=false;document.body.style.overflow='hidden'}
+function closeOv(id){$('#'+id).hidden=true;if(!$$('.ov:not([hidden])').length)document.body.style.overflow='';
+  if(id==='qrOv'&&location.hash==='#qr-menu')history.replaceState(null,'',location.pathname+location.search)}
+$$('[data-close]').forEach(b=>b.onclick=()=>closeOv(b.dataset.close));
+$$('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeOv(o.id)}));
+addEventListener('keydown',e=>{if(e.key==='Escape')$$('.ov:not([hidden])').forEach(o=>closeOv(o.id))});
+
+/* ============ Hero / static links ============ */
+const greet='Hi Ruchi Grand, I would like to order.';
+['#heroWa','#floatWa'].forEach(s=>$(s).href=waLink(CFG.wa,greet));
+$('#floatCall').href='tel:+'+CFG.wa; $('#phoneTxt').textContent=CFG.phoneText;
+$('#dirBtn').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CFG.mapsQuery);
+$('#gRev').href=CFG.googleReview;
+
+function updateOpen(){
+  let h=0,m=0;
+  try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+    h=+p.find(x=>x.type==='hour').value%24;m=+p.find(x=>x.type==='minute').value}catch(e){const d=new Date();h=d.getHours();m=d.getMinutes()}
+  const mins=h*60+m, open=mins>=CFG.openAt&&mins<CFG.closeAt, b=$('#openBadge');
+  b.textContent=open?'Open now · till 11:30 PM':'Closed · opens 11:30 AM';b.classList.toggle('closed',!open);
+}
+updateOpen(); setInterval(updateOpen,60000);
+
+/* ============ Today's special ============ */
+function getSpecial(){return store.get('rg_special',CFG.defaultSpecial)}
+function renderSpecial(){
+  const s=getSpecial();
+  $('#special').innerHTML=`<div class="txt"><div class="tag">Today's special</div><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p></div>
+  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="pr">${rupee(s.price)}</span><button class="btn" id="spAdd" type="button">Add to basket</button></div>`;
+  $('#spAdd').onclick=()=>{addCart('special',1,{n:s.name,p:+s.price});toast('Added to basket')};
+}
+
+/* ============ Menu ============ */
+let vegF='all', catF='all';
+function itemHtml(i){
+  return `<div class="item${i.s?' sig':''}"><div class="info"><div class="nm"><span class="dot${i.v?'':' nv'}" title="${i.v?'Veg':'Non-veg'}"></span>${esc(i.n)}${i.s?'<span class="star">★ Signature</span>':''}</div><div class="ds">${esc(i.d)}</div></div>
+  <div class="buy"><span class="price">${rupee(i.p)}</span><button class="btn sm" data-add="${i.id}" type="button" aria-label="Add ${esc(i.n)} to basket">+ Add</button></div></div>`;
+}
+function renderMenu(){
+  const q=$('#q').value.trim().toLowerCase();
+  let html='',shown=0;
+  MENU.forEach(c=>{
+    if(catF!=='all'&&catF!==c.id)return;
+    const its=c.items.filter(i=>(vegF==='all'||(vegF==='veg'?i.v:!i.v))&&(!q||(i.n+' '+i.d+' '+c.cat).toLowerCase().includes(q)));
+    if(!its.length)return; shown+=its.length;
+    html+=`<div class="cat"><h3>${esc(c.cat)}</h3><div class="items">${its.map(itemHtml).join('')}</div></div>`;
+  });
+  $('#menuList').innerHTML=shown?html:'<div class="empty">Nothing matches that search. Try "paneer" or clear the filters.</div>';
+}
+$('#catChips').innerHTML=[['all','All']].concat(MENU.map(c=>[c.id,c.cat])).map(([id,l],k)=>`<button class="chip" data-c="${id}" aria-pressed="${k===0}">${esc(l)}</button>`).join('');
+$('#q').addEventListener('input',renderMenu);
+$('#vegChips').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;vegF=b.dataset.v;$$('#vegChips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderMenu()};
+$('#catChips').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;catF=b.dataset.c;$$('#catChips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderMenu()};
+$('#menuList').onclick=e=>{const b=e.target.closest('[data-add]');if(!b)return;const i=ALL.find(x=>x.id===b.dataset.add);addCart(i.id,1,{n:i.n,p:i.p});toast(i.n+' added')};
+
+/* ============ Pre-order basket ============ */
+let cart=store.get('rg_cart',{}), eta=20;
+function addCart(id,d,meta){const c=cart[id]||{n:meta.n,p:meta.p,q:0};c.q+=d;if(c.q<=0)delete cart[id];else cart[id]=c;store.set('rg_cart',cart);renderCart()}
+$('#eta').innerHTML=[10,20,30,45,60].map(m=>`<button class="chip" type="button" data-eta="${m}" aria-pressed="${m===eta}">${m} min</button>`).join('');
+$('#eta').onclick=e=>{const b=e.target.closest('[data-eta]');if(!b)return;eta=+b.dataset.eta;$$('#eta .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderCart()};
+function orderText(){
+  const rows=Object.values(cart),tot=rows.reduce((a,r)=>a+r.p*r.q,0);
+  const L=['*Highway pre-order · Ruchi Grand*',''];
+  rows.forEach(r=>L.push(`${r.q} x ${r.n} = ${rupee(r.p*r.q)}`));
+  L.push('', `Total: ${rupee(tot)} (pay at counter)`, `Arriving on NH 44 in about ${eta} minutes`);
+  const nm=$('#oName').value.trim(),vh=$('#oVeh').value.trim(),nt=$('#oNote').value.trim();
+  if(nm)L.push('Name: '+nm); if(vh)L.push('Vehicle: '+vh); if(nt)L.push('Note: '+nt);
+  return L.join('\n');
+}
+function renderCart(){
+  const rows=Object.entries(cart),tot=rows.reduce((a,[,r])=>a+r.p*r.q,0),cnt=rows.reduce((a,[,r])=>a+r.q,0);
+  $('#cart').innerHTML=rows.length?rows.map(([id,r])=>`<div class="cart-row"><div style="min-width:0"><strong>${esc(r.n)}</strong><div class="note">${rupee(r.p)} each</div></div>
+    <div class="qty"><button type="button" data-d="-1" data-id="${esc(id)}" aria-label="One less">−</button><span>${r.q}</span><button type="button" data-d="1" data-id="${esc(id)}" aria-label="One more">+</button></div></div>`).join('')
+    :'<div class="empty">Your basket is empty. Add dishes from the menu above.</div>';
+  $('#cartTotal').textContent=rupee(tot);$('#cartCount').textContent=cnt;
+  const a=$('#sendOrder');a.href=rows.length?waLink(CFG.wa,orderText()):'#';a.toggleAttribute('disabled',!rows.length);
+}
+$('#cart').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const c=cart[b.dataset.id];if(c)addCart(b.dataset.id,+b.dataset.d,c)};
+['#oName','#oVeh','#oNote'].forEach(s=>$(s).addEventListener('input',renderCart));
+$('#cartJump').onclick=()=>$('#preorder').scrollIntoView({behavior:'smooth'});
+
+/* ============ Gallery (illustrated placeholders) ============ */
+const G=[
+ ['Chicken biryani','#8A3B0C','<circle cx="200" cy="170" r="95" fill="#F5B301"/><circle cx="200" cy="170" r="70" fill="#E8630A"/><circle cx="170" cy="150" r="14" fill="#FFF3E3"/><circle cx="225" cy="165" r="12" fill="#FFF3E3"/><circle cx="200" cy="195" r="10" fill="#6FD08C"/>'],
+ ['Tandoori tikka','#5A2A12','<rect x="60" y="150" width="280" height="8" rx="4" fill="#D9C4B0"/><rect x="90" y="120" width="42" height="60" rx="10" fill="#E8630A"/><rect x="150" y="120" width="42" height="60" rx="10" fill="#F5B301"/><rect x="210" y="120" width="42" height="60" rx="10" fill="#E8630A"/><rect x="270" y="120" width="42" height="60" rx="10" fill="#F5B301"/>'],
+ ['Crispy starters','#6B3A12','<circle cx="130" cy="170" r="42" fill="#F5B301"/><circle cx="220" cy="150" r="46" fill="#E8A010"/><circle cx="270" cy="200" r="36" fill="#F5B301"/>'],
+ ['Dining hall','#3A2418','<rect x="40" y="170" width="320" height="10" fill="#D9C4B0"/><rect x="70" y="180" width="8" height="60" fill="#D9C4B0"/><rect x="322" y="180" width="8" height="60" fill="#D9C4B0"/><circle cx="130" cy="120" r="22" fill="#F5B301"/><circle cx="270" cy="120" r="22" fill="#F5B301"/>'],
+ ['Parking beside NH 44','#2F3B2A','<rect x="0" y="190" width="400" height="70" fill="#1B110C"/><rect x="60" y="215" width="70" height="8" fill="#FFF3E3"/><rect x="170" y="215" width="70" height="8" fill="#FFF3E3"/><rect x="280" y="215" width="70" height="8" fill="#FFF3E3"/><rect x="170" y="140" width="80" height="40" rx="10" fill="#F5B301"/><circle cx="190" cy="184" r="9" fill="#2A1A12"/><circle cx="232" cy="184" r="9" fill="#2A1A12"/>'],
+ ['Desserts & lassi','#6B2A3A','<path d="M150 110 h100 l-14 100 h-72z" fill="#FFF3E3"/><rect x="150" y="110" width="100" height="26" fill="#F5B301"/><circle cx="310" cy="190" r="26" fill="#C54F00"/><circle cx="90" cy="190" r="26" fill="#C54F00"/>']
+];
+$('#gal').innerHTML=G.map(([t,bg,svg])=>`<div class="tile" style="background:${bg}"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${svg}</svg><span>${esc(t)}</span></div>`).join('');
+
+/* ============ Reviews ============ */
+$('#revs').innerHTML=REVIEWS.map(r=>`<figure class="rev" style="margin:0"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote style="margin:0">${esc(r.t)}</blockquote><figcaption class="who">${esc(r.n)} · ${esc(r.w)}</figcaption></figure>`).join('');
+
+/* ============ Leads & loyalty ============ */
+const getLeads=()=>store.get('rg_leads',[]);
+const setLeads=a=>store.set('rg_leads',a);
+function upsertLead(l){
+  const a=getLeads(),i=a.findIndex(x=>x.phone===l.phone);
+  if(i>=0)a[i]={...a[i],...l,visits:a[i].visits};else a.push({visits:0,ts:Date.now(),...l});
+  setLeads(a);
+}
+function birthdayWeek(dob){
+  if(!dob)return false;const p=dob.split('-');if(p.length<3)return false;
+  const now=new Date(),t=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const b=new Date(now.getFullYear(),+p[1]-1,+p[2]);
+  return Math.abs(Math.round((b-t)/86400000))<=3;
+}
+function loyaltyHtml(l){
+  const v=l.visits||0,cyc=v%10,next=cyc===9;
+  let h=`<p><strong>${esc(l.name)}</strong>, you have <strong>${v}</strong> visit${v===1?'':'s'} recorded.</p><div class="stamps" aria-label="Stamp card">`;
+  for(let k=1;k<=9;k++)h+=`<div class="stamp${k<=cyc?' on':''}">${k<=cyc?'✓':k}</div>`;
+  h+=`<div class="stamp free${next?' on':''}">FREE</div></div>`;
+  h+=next?'<div class="alert">Your next meal is free. Tell the cashier.</div>':`<p class="note">${9-cyc} more paid meal${9-cyc===1?'':'s'} until your free 10th meal.</p>`;
+  if(birthdayWeek(l.dob))h+=`<div class="alert">🎂 Happy birthday week! ${CFG.birthdayDiscount}% off is applied to your bill automatically.</div>`;
+  return h;
+}
+$('#loyForm').onsubmit=e=>{
+  e.preventDefault();const ph=normPhone($('#loyPhone').value),out=$('#loyOut');
+  if(!ph){out.innerHTML='<div class="alert bad">Enter a 10-digit mobile number.</div>';return}
+  const l=getLeads().find(x=>x.phone===ph);
+  out.innerHTML=l?loyaltyHtml(l):'<div class="alert bad">We could not find that number on this device. Register through the 10% offer and ask the cashier to add your visits.</div><button class="btn sm" id="regNow" type="button" style="margin-top:10px">Register now</button>';
+  const r=$('#regNow');if(r)r.onclick=showLead;
+};
+
+/* lead popup */
+function showLead(){if($('#leadOv').hidden)openOv('leadOv')}
+let leadShown=store.get('rg_lead_done',false);
+function armLead(){
+  if(leadShown)return;let fired=false;
+  const go=()=>{if(fired)return;fired=true;showLead();removeEventListener('scroll',onS)};
+  const onS=()=>{if(scrollY>innerHeight*1.2)go()};
+  addEventListener('scroll',onS,{passive:true});setTimeout(go,5000);
+}
+armLead();
+$('#leadForm').onsubmit=e=>{
+  e.preventDefault();const n=$('#lName').value.trim(),ph=normPhone($('#lPhone').value),d=$('#lDob').value;
+  if(!n||!ph||!d){$('#leadErr').textContent='Please fill your name, a 10-digit mobile number and your birthday.';return}
+  upsertLead({name:n,phone:ph,dob:d});store.set('rg_lead_done',true);
+  const msg=`Hi Ruchi Grand, I am ${n} (${ph}), birthday ${d}. Please add me to the loyalty card and send my ${CFG.welcomeDiscount}% off code.`;
+  $('#leadBody').innerHTML=`<div class="alert">You're in, ${esc(n)}. Show code <strong>RUCHI10</strong> at the counter for ${CFG.welcomeDiscount}% off.</div>
+  <p class="note" style="margin-block:10px">Tap below so the restaurant gets your details on WhatsApp.</p>
+  <a class="btn wa" href="${waLink(CFG.wa,msg)}" target="_blank" rel="noopener">Confirm on WhatsApp</a>`;
+};
+
+/* ============ Feedback ============ */
+let rating=0;
+$('#fbStars').innerHTML=[1,2,3,4,5].map(n=>`<button class="chip" type="button" role="radio" aria-checked="false" data-r="${n}">${'★'.repeat(n)}</button>`).join('');
+$('#fbStars').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;rating=+b.dataset.r;
+  $$('#fbStars .chip').forEach(x=>{const on=+x.dataset.r<=rating;x.setAttribute('aria-checked',+x.dataset.r===rating);x.setAttribute('aria-pressed',on)})};
+$('#fbForm').onsubmit=e=>{
+  e.preventDefault();const out=$('#fbOut');
+  if(!rating){out.innerHTML='<div class="alert bad">Please choose a star rating first.</div>';return}
+  const nm=$('#fbName').value.trim()||'A guest',tx=$('#fbText').value.trim();
+  const fb=store.get('rg_feedback',[]);fb.push({rating,nm,tx,ts:Date.now()});store.set('rg_feedback',fb);
+  if(rating>=4){
+    out.innerHTML=`<div class="alert">Thank you, ${esc(nm)}! Would you share this on Google? It helps other travellers find us.</div>
+    <a class="btn gold" style="margin-top:10px" href="${CFG.googleReview}" target="_blank" rel="noopener">Share on Google Reviews</a>`;
+  }else{
+    const m=`Feedback for Ruchi Grand management\nRating: ${rating}/5\nFrom: ${nm}\n${tx}`;
+    out.innerHTML=`<div class="alert">Sorry we missed the mark. Send this straight to the manager and we will make it right.</div>
+    <a class="btn wa" style="margin-top:10px" href="${waLink(CFG.wa,m)}" target="_blank" rel="noopener">Send to management on WhatsApp</a>`;
+  }
+};
+
+/* ============ Admin ============ */
+const TPL={
+  diwali:'Happy Diwali from Ruchi Grand, {name}! Stop by NH 44 for our special highway thalis and sweets. Open 11:30 AM to 11:30 PM.',
+  eid:'Eid Mubarak, {name}! Celebrate with our famous biryani at Ruchi Grand, NH 44. Pre-order on WhatsApp and skip the wait.',
+  xmas:'Merry Christmas from Ruchi Grand, {name}! Join us on NH 44 for tandoori starters and biryani.',
+  bday:'Happy Birthday {name}! 🎂 Enjoy {disc}% off your meal at Ruchi Grand this week. Show this message at the counter.',
+  offer:'Hi {name}, this weekend at Ruchi Grand (NH 44): family biryani packs and a free dessert on pre-orders. Reply to order!',
+  custom:''
+};
+$('#msgTpl').innerHTML=[['diwali','Diwali greeting'],['eid','Eid greeting'],['xmas','Christmas greeting'],['bday','Birthday wish'],['offer','Weekend offer'],['custom','Write my own']].map(([k,l])=>`<option value="${k}">${l}</option>`).join('');
+const fillTpl=()=>{$('#msgTxt').value=TPL[$('#msgTpl').value].replace('{disc}',CFG.birthdayDiscount)};
+$('#msgTpl').onchange=()=>{fillTpl();renderLeadList()};$('#msgTxt').oninput=renderLeadList;
+const sel=new Set();
+function renderLeadList(){
+  const a=getLeads();$('#leadCount').textContent=a.length+' guest'+(a.length===1?'':'s')+' saved on this device';
+  $('#leadList').innerHTML=a.length?a.map(l=>`<div class="lead"><input type="checkbox" data-p="${l.phone}" ${sel.has(l.phone)?'checked':''} aria-label="Select ${esc(l.name)}">
+    <div class="li"><strong>${esc(l.name)}</strong><div class="note">${esc(l.phone)}${l.dob?' · 🎂 '+esc(l.dob):''}${birthdayWeek(l.dob)?' · birthday week':''}</div></div>
+    ${sel.has(l.phone)?`<a class="btn wa sm" target="_blank" rel="noopener" href="${waLink('91'+l.phone,$('#msgTxt').value.replace(/\{name\}/g,l.name))}">Send on WhatsApp</a>`:''}</div>`).join('')
+    :'<div class="empty">No guests yet. They appear here after they join through the 10% offer, or you add them.</div>';
+}
+$('#leadList').onchange=e=>{const c=e.target.closest('[data-p]');if(!c)return;c.checked?sel.add(c.dataset.p):sel.delete(c.dataset.p);renderLeadList()};
+$('#selAll').onchange=e=>{sel.clear();if(e.target.checked)getLeads().forEach(l=>sel.add(l.phone));renderLeadList()};
+$('#adminTabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;
+  $$('#adminTabs .chip').forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);$('#'+x.dataset.tab).hidden=!on});
+  if(b.dataset.tab==='tLeads'){if(!$('#msgTxt').value)fillTpl();renderLeadList()}};
+$('#openAdmin').onclick=()=>{openOv('adminOv');if(!$('#adminBody').hidden)return;setTimeout(()=>$('#pw').focus(),50)};
+$('#pwForm').onsubmit=e=>{e.preventDefault();
+  if($('#pw').value===CFG.adminPass){$('#adminLock').hidden=true;$('#adminBody').hidden=false;const s=getSpecial();$('#spName').value=s.name;$('#spPrice').value=s.price;$('#spDesc').value=s.desc;$('#pwErr').textContent=''}
+  else $('#pwErr').textContent='That password is not right.'};
+$('#spSave').onclick=()=>{const n=$('#spName').value.trim(),p=+$('#spPrice').value,d=$('#spDesc').value.trim();
+  if(!n||!(p>0)){toast('Add a name and a price');return}
+  store.set('rg_special',{name:n,price:p,desc:d});renderSpecial();toast('Special updated')};
+$('#spReset').onclick=()=>{store.set('rg_special',CFG.defaultSpecial);const s=CFG.defaultSpecial;$('#spName').value=s.name;$('#spPrice').value=s.price;$('#spDesc').value=s.desc;renderSpecial();toast('Reset')};
+$('#visitForm').onsubmit=e=>{e.preventDefault();const ph=normPhone($('#vPhone').value),a=getLeads(),l=a.find(x=>x.phone===ph);
+  if(!l){$('#visitOut').innerHTML='<div class="alert bad">No guest with that number. Add them below first.</div>';return}
+  l.visits=(l.visits||0)+1;setLeads(a);$('#visitOut').innerHTML=loyaltyHtml(l)};
+$('#addForm').onsubmit=e=>{e.preventDefault();const ph=normPhone($('#aPhone').value);if(!ph){toast('Enter a 10-digit number');return}
+  upsertLead({name:$('#aName').value.trim(),phone:ph,dob:$('#aDob').value});e.target.reset();toast('Guest added')};
+const toCsv=()=>getLeads().map(l=>[l.name.replace(/,/g,' '),l.phone,l.dob||'',l.visits||0].join(',')).join('\n');
+$('#csvExport').onclick=()=>{$('#csv').value=toCsv()};
+$('#csvCopy').onclick=()=>{if(!$('#csv').value)$('#csv').value=toCsv();copy($('#csv').value,'Leads copied')};
+$('#csvImport').onclick=()=>{let n=0;$('#csv').value.split('\n').forEach(r=>{const c=r.split(',').map(x=>x.trim());const ph=normPhone(c[1]||'');
+  if(c[0]&&ph){const a=getLeads(),i=a.findIndex(x=>x.phone===ph);const rec={name:c[0],phone:ph,dob:c[2]||'',visits:+c[3]||0};
+    if(i>=0)a[i]={...a[i],...rec};else a.push({ts:Date.now(),...rec});setLeads(a);n++}});toast(n+' guest(s) imported')};
+
+/* ============ QR menu ============ */
+function baseUrl(){return location.href.split('#')[0]}
+function drawQr(){
+  const url=$('#qrTarget').value.trim()||baseUrl()+'#menu';
+  try{const qr=qrcode(0,'M');qr.addData(url);qr.make();$('#qrBox').innerHTML=qr.createSvgTag(6,0)}
+  catch(e){$('#qrBox').textContent='Link is too long for a QR code.'}
+  $('#qrUrl').textContent=url;
+}
+function showQr(){$('#qrTarget').value=$('#qrTarget').value||baseUrl()+'#menu';drawQr();openOv('qrOv')}
+$('#openQr').onclick=showQr;$('#qrTarget').addEventListener('input',drawQr);
+$('#qrCopy').onclick=()=>copy($('#qrTarget').value);
+$('#qrPrint').onclick=()=>{document.body.classList.add('printing');try{window.print()}catch(e){}setTimeout(()=>document.body.classList.remove('printing'),1500)};
+addEventListener('beforeprint',()=>{if(!$('#qrOv').hidden)document.body.classList.add('printing')});
+addEventListener('afterprint',()=>document.body.classList.remove('printing'));
+function route(){if(location.hash==='#qr-menu')showQr()}
+addEventListener('hashchange',route);
+
+/* ============ Boot ============ */
+renderSpecial();renderMenu();renderCart();route();
+</script>
+
+</body>
+</html>
